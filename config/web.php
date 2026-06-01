@@ -57,6 +57,27 @@ $config = [
             'rules' => [
             ],
         ],
+        'response' => [
+            'class' => 'yii\web\Response',
+            'format' => \yii\web\Response::FORMAT_JSON,
+            'on beforeSend' => function ($event) {
+                $response = $event->sender;
+                // status code က 400 သို့မဟုတ် 400 ထက်ကြီးရင် (Error တက်ရင်) JSON ပုံစံပြောင်းမည်
+                if ($response->statusCode >= 400) {
+                    $response->format = \yii\web\Response::FORMAT_JSON;
+
+                    // optional: error message ပုံစံကိုလည်း စိတ်ကြိုက်ပြင်ဆင်နိုင်ပါတယ်
+                    /*
+                    $response->data = [
+                        'success' => false,
+                        'status' => $response->statusCode,
+                        'message' => $response->statusText,
+                        'data' => $response->data,
+                    ];
+                    */
+                }
+            },
+        ]
 
     ],
     'params' => $params,
