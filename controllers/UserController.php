@@ -9,12 +9,24 @@ use app\models\LoginForm;
 use app\models\RegisterForm;
 use Yii;
 use yii\base\Exception;
+use yii\filters\auth\HttpBearerAuth;
 use yii\web\Controller;
 use yii\web\Response;
 
 class UserController extends Controller
 {
     public $enableCsrfValidation = false;
+
+    public function behaviors(): array
+    {
+        // 💡 actionLogout ကိုပါ Token စစ်မည့် စာရင်းထဲ ထည့်သွင်းလိုက်ပါ
+        $behaviors['authenticator'] = [
+            'class' => HttpBearerAuth::class,
+            'only' => ['logout'], // register နဲ့ login ကိုတော့ မစစ်ဘဲ logout ကိုပဲ စစ်မည်
+        ];
+
+        return $behaviors;
+    }
 
     /**
      * @throws Exception
@@ -66,6 +78,26 @@ class UserController extends Controller
         return [
             'status' => 'error',
             'errors' => $model->getErrors(),
+        ];
+    }
+
+    public function actionLogout()
+    {
+        Yii::$app->response->format = Response::FORMAT_JSON;
+        $user = Yii::$app->user->identity;
+        if ($user) {
+            $user->access_token = null;
+            $user->save(false);
+            Yii::$app->response->statusCode = 200;
+            return [
+                'status' => 'success',
+                'message' => 'Logged out successfully. Token has been revoked.',
+            ];
+        }
+        Yii::$app->response->statusCode = 400;
+        return [
+            'status' => 'error',
+            'message' => 'Failed to log out.',
         ];
     }
 }
