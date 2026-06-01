@@ -46,13 +46,7 @@ class User extends ActiveRecord implements IdentityInterface
      */
     public static function findIdentityByAccessToken($token, $type = null): static|null
     {
-        foreach (self::$_users as $user) {
-            if ($user['accessToken'] === $token) {
-                return new static($user);
-            }
-        }
-
-        return null;
+        return static::findOne(['access_token' => $token]);
     }
 
     /**
@@ -95,6 +89,7 @@ class User extends ActiveRecord implements IdentityInterface
     {
         return $this->authKey === $authKey;
     }
+
     /**
      * @return string သင့်ရဲ့ Database table နာမည်ကို ညွှန်ပြရမည့်နေရာ
      */

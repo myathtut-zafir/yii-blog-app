@@ -30,6 +30,7 @@ class UserController extends Controller
                 'data' => [
                     'id' => $user->id,
                     'username' => $user->username,
+                    'access_token' => $user->access_token,
                 ],
             ];
         }
