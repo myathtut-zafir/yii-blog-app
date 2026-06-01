@@ -47,14 +47,7 @@ class PostController extends Controller
             return [
                 'status' => 'success',
                 'message' => 'Post created successfully.',
-                'data' => [
-                    'id' => $model->id,
-                    'category_id' => $model->category_id,
-                    'user_id' => $model->user_id,
-                    'title' => $model->title,
-                    'content' => $model->content,
-                    'status' => $model->status, // Default 'pending' အလိုအလျောက် ဝင်ပါမည်
-                ],
+                'data' => $model->toArray([], ['category'])
             ];
         }
         // Validation Error ရှိပါက Error Message များကို JSON အနေဖြင့် ပြန်ပေးခြင်း

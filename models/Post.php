@@ -86,4 +86,21 @@ class Post extends \yii\db\ActiveRecord
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    public function fields(): array
+    {
+        return [
+            'id'=>'id',
+            'post_title'=>'title',
+            'content'=>'content',
+            'user_id'=>'user_id',
+        ];
+    }
+
+    public function extraFields(): array
+    {
+        return [
+            'category'=>'category',
+        ];
+    }
+
 }
