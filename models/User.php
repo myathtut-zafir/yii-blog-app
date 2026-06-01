@@ -10,11 +10,11 @@ use yii\web\IdentityInterface;
 
 class User extends ActiveRecord implements IdentityInterface
 {
-    public int|string $id = '';
-    public string $username = '';
-    public string $passwordHash = '';
-    public string $authKey = '';
-    public string $accessToken = '';
+//    public int|string $id = '';
+//    public string $username = '';
+//    public string $password = '';
+//    public string $authKey = '';
+//    public string $accessToken = '';
 //    private static array $_users = [
 //        '100' => [
 //            'id' => '100',
